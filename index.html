@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New Chat</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Söhne:wght@400;500;600&family=Inter:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <!-- Note: Söhne is properly proprietary, falling back to Inter which is very close -->
+</head>
+
+<body>
+    <canvas id="cursor-canvas"></canvas>
+    <div class="app-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-top">
+                <button class="new-chat-btn">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" class="icon-sm" stroke="currentColor"
+                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="12" y1="5" x2="12" y2="19"></line>
+                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                    </svg>
+                    New chat
+                </button>
+            </div>
+
+            <div class="history-list">
+                <div class="history-label">Previous 7 Days</div>
+                <div class="history-item">
+                    <svg stroke="currentColor" fill="none" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round"
+                        stroke-linejoin="round" class="icon-sm" height="1em" width="1em"
+                        xmlns="http://www.w3.org/2000/svg">
+                        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                    </svg>
+                    <div class="history-title">Design Clone Project</div>
+                </div>
+                <!-- More items can be added here -->
+            </div>
+
+            <div class="sidebar-footer">
+                <button class="user-menu-btn">
+                    <div class="user-avatar">U</div>
+                    <div class="user-name">User</div>
+                    <svg stroke="currentColor" fill="none" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round"
+                        stroke-linejoin="round" class="icon-sm" height="1em" width="1em"
+                        xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="12" cy="12" r="1"></circle>
+                        <circle cx="19" cy="12" r="1"></circle>
+                        <circle cx="5" cy="12" r="1"></circle>
+                    </svg>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="chat-interface">
+            <header class="mobile-header">
+                <span>Model: GPT-3.5</span>
+            </header>
+
+            <div class="conversation-view" id="chatArea">
+                <!-- Welcome / Empty State -->
+                <div class="empty-state">
+                    <div class="logo-wrapper">
+                        <svg width="41" height="41" viewBox="0 0 41 41" fill="none" xmlns="http://www.w3.org/2000/svg"
+                            class="text-icon">
+                            <path
+                                d="M37.5324 16.8707C37.9808 15.5241 38.1363 14.0974 37.9886 12.6859C37.8409 11.2744 37.3936 9.91076 36.676 8.68622C35.6126 6.83404 33.9882 5.3676 32.0373 4.4985C30.0864 3.62941 27.9098 3.40259 25.8214 3.85078C24.8796 2.7893 23.7219 1.94125 22.4257 1.36341C21.1295 0.785575 19.7249 0.491269 18.3058 0.50019C16.1708 0.495044 14.0793 1.11145 12.2794 2.27707C10.4795 3.44268 9.04944 5.10853 8.16104 7.07633C6.38605 6.94639 4.61113 7.35123 3.06733 8.24073C1.52353 9.13023 0.279641 10.4639 0.505096 12.2512C-0.548858 13.918 0.505096 15.7053 1.55885 17.4926C2.6126 19.2798 4.23704 20.7463 6.18791 21.6154C5.00445 23.6369 4.67104 26.0468 5.2396 28.3262C5.80816 30.6057 7.24672 32.6166 9.33533 34.0289C10.2736 35.0931 11.4302 35.9431 12.7262 36.5226C14.0222 37.1021 15.4277 37.398 16.8479 37.3895C18.9818 37.3926 21.0719 36.7752 22.8711 35.6094C24.6703 34.4435 26.1018 32.7781 26.9912 30.8118C28.7667 30.9414 30.5416 30.5366 32.0854 29.6471C33.6292 28.7576 34.8731 27.4239 34.9048 25.6457C36.6974 23.2355 37.5324 20.1989 37.5324 16.8707ZM22.4978 30.0913V22.6938L28.8687 19.0142C29.0717 21.3283 28.3616 23.6669 26.8926 25.5567C25.4237 27.4465 23.3155 28.7303 21.0264 29.1232C21.5367 29.421 22.0281 29.7497 22.4978 30.0913ZM18.3058 3.73839C19.7828 3.72295 21.2335 4.14818 22.4978 4.96637V12.3639L16.1269 16.0436C15.9239 13.7295 16.634 11.3909 18.1029 9.50111C19.5719 7.61131 21.6801 6.32753 23.9692 5.93465C23.4589 5.63684 22.9675 5.30814 18.3058 3.73839ZM13.8427 10.3347C12.3657 11.1856 11.1924 12.4828 10.5186 14.0722C9.84483 15.6617 9.71213 17.4419 10.1423 19.1171L3.77134 22.7967C3.19047 20.4876 3.63866 18.0667 5.06437 16.0359C6.49008 14.0051 8.81414 12.4497 11.4285 11.7583L13.8427 10.3347ZM8.81414 26.1369C9.77366 27.7981 11.2393 29.1311 13.0645 29.982C14.8897 30.8329 16.9745 31.1578 18.9959 30.9168V38.1133L25.3669 34.4337C24.786 36.7428 24.3378 39.1637 22.9121 41.1945C21.4864 43.2253 19.1623 44.7807 16.548 45.4721L8.81414 26.1369ZM31.1527 21.1171L37.5236 17.4375C38.1045 19.7466 37.6563 22.1675 36.2306 24.1983C34.8049 26.2291 32.4808 27.7845 29.8665 28.4759L27.4523 29.982C28.9293 29.1311 30.1026 27.8339 30.7764 26.2444C31.4502 24.655 31.5829 22.8748 31.1527 21.2001V21.1171ZM26.8926 12.2829C25.9331 10.6217 24.4674 9.2887 22.6422 8.43781C20.817 7.58693 18.7322 7.262 16.7108 7.503L16.7108 0.306519L10.3398 3.98613C10.9207 1.67702 11.3689 -0.74384 12.7946 -2.77465C14.2203 -4.80546 16.5444 -6.36087 19.1587 -7.05228L26.8926 12.2829Z"
+                                fill="currentColor"></path>
+                        </svg>
+                    </div>
+                </div>
+
+                <div class="suggestions-grid">
+                    <button class="suggestion-card">
+                        <div class="sugg-header">Explain quantum computing</div>
+                        <div class="sugg-text">in simple terms</div>
+                    </button>
+                    <button class="suggestion-card">
+                        <div class="sugg-header">Got any creative ideas</div>
+                        <div class="sugg-text">for a 10 year old’s birthday?</div>
+                    </button>
+                    <button class="suggestion-card">
+                        <div class="sugg-header">How do I make an HTTP request</div>
+                        <div class="sugg-text">in Javascript?</div>
+                    </button>
+                    <button class="suggestion-card">
+                        <div class="sugg-header">Brainstorm edge cases</div>
+                        <div class="sugg-text">for a function that adds two numbers</div>
+                    </button>
+                </div>
+            </div>
+
+            <div class="input-area-wrapper">
+                <div class="input-row">
+                    <input type="text" id="userInput" placeholder="Send a message" autocomplete="off">
+                    <button class="send-btn" id="sendBtn">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon-sm">
+                            <line x1="22" y1="2" x2="11" y2="13"></line>
+                            <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                        </svg>
+                    </button>
+                </div>
+                <div class="footer-text">
+                    Nova can make mistakes. Consider checking important information.
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>

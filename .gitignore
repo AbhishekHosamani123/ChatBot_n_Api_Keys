@@ -1,0 +1,12 @@
+# Security
+.env
+__pycache__/
+*.pyc
+
+# Virtual Environment
+venv/
+env/
+
+# Editor
+.vscode/
+.idea/
